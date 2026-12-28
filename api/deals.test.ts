@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { GET } from './deals'
+import { GET } from './deals.js'
 
 afterEach(() => vi.restoreAllMocks())
 

@@ -1,4 +1,4 @@
-import { fetchJSON, json, upstreamError } from './_lib/http'
+import { fetchJSON, json, upstreamError } from './_lib/http.js'
 
 interface Quote {
   casa: string
