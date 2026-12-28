@@ -35,7 +35,9 @@ function UserMenu() {
   const { user, profile, isAdmin, signOut } = useAuth()
   const [open, setOpen] = useState(false)
   const location = useLocation()
-  useEffect(() => setOpen(false), [location.pathname])
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname])
 
   if (!user) {
     return (
@@ -92,7 +94,9 @@ export function Header() {
   const { data: categories } = useCategories()
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
-  useEffect(() => setMobileOpen(false), [location.pathname, location.search])
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [location.pathname, location.search])
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
     clsx('whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition', isActive ? 'bg-white/10 text-white' : 'text-mist hover:text-white')
