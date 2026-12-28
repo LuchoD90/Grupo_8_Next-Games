@@ -2,7 +2,7 @@
 
 E-commerce gamer de videojuegos, consolas, notebooks, periféricos y gift cards. Es la versión renovada del proyecto integrador del **Grupo 8** (Luis Dick y Agustina Acosta), reescrita de Express + EJS + MySQL a una SPA moderna.
 
-> La versión original (la que estaba publicada en Render) quedó intacta en la rama [`legacy/express-render`](../../tree/legacy/express-render) y en el tag `v1-render`.
+> La versión original (la que estaba publicada en Render) quedó intacta en la rama [`legacy/express-render`](../../tree/legacy/express-render).
 
 ## Stack
 
