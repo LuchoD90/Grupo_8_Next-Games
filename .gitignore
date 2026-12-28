@@ -1,5 +1,11 @@
-/node_modules
-data\productDataBase.json
-data\user.json/
+node_modules
+dist
+coverage
+.vercel
 .env
-C:\Users\aleco\OneDrive\Escritorio\Proyecto\Grupo_8_Next-Games\data\productDataBase.json
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

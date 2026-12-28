@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rajdhani', 'Inter', ui-sans-serif, sans-serif;
+  --color-ink-950: #0b0a1f;
+  --color-ink-900: #13113a;
+  --color-ink-800: #1d1a52;
+  --color-ink-700: #2a2868;
+  --color-brand-600: #4439aa;
+  --color-brand-500: #5b4fd6;
+  --color-brand-400: #7c6ff0;
+  --color-neon-400: #bc79f0;
+  --color-neon-300: #d4a5f7;
+  --color-mist: #cccdd9;
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body {
+    @apply bg-ink-950 text-white font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, rgb(68 57 170 / 0.35), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgb(188 121 240 / 0.18), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-neon-400; }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-2xl border border-white/10 bg-ink-900/70 backdrop-blur; }
+  .btn-primary { @apply btn bg-linear-to-r from-brand-500 to-neon-400 text-white shadow-lg shadow-brand-600/30 hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/15 bg-white/5 text-white hover:bg-white/10; }
+  .btn-danger { @apply btn bg-red-500/90 text-white hover:bg-red-500; }
+  .input {
+    @apply w-full rounded-xl border border-white/15 bg-ink-950/60 px-3.5 py-2.5 text-sm text-white placeholder:text-mist/50
+      focus:border-neon-400 focus:outline-none focus:ring-2 focus:ring-neon-400/30;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-mist; }
+  .field-error { @apply mt-1 text-xs text-red-300; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .prose-ng { @apply max-w-3xl space-y-4 text-mist leading-relaxed; }
+  .prose-ng h2 { @apply mt-8 text-2xl font-bold text-white; }
+  .prose-ng ul { @apply list-disc space-y-1.5 pl-6; }
+}
